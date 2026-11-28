@@ -1,13 +1,13 @@
 // Sober October auf Cloudflare Workers: die Dateien aus public/, dazu ein kleiner Worker nur für
 // /api/* — die Teilnahme der Gruppe (server/, nach dem Muster von kur-core).
 //
-//   live:     https://sober-october.kholebrothers.workers.dev          (npm run deploy, main)
-//   vorschau: https://<alias>-sober-october.kholebrothers.workers.dev  (npm run vorschau -- <alias>, jeder andere Branch)
+//   live:     https://sober-october.kholebrothers.workers.dev  (Push auf main, Cloudflare-Git-Anbindung)
+//   vorschau: Vorschau-Adresse aus dem Deploy-Protokoll  (jeder andere Branch)
 //
 // Vorerst OHNE Datenbank: Der Worker antwortet dann {fehler: "keine-datenbank"}, und die Seite blendet
 // „Gemeinsam“ von selbst aus. Alles andere liegt ohnehin im Browser.
 //
-// Die Gruppe einschalten: den Token um "Account · D1 · Edit" ergänzen und diese Bindung einfügen —
+// Die Gruppe einschalten: diese Bindung einfügen —
 // wrangler legt die D1 beim nächsten Ausliefern an, die Tabellen legt der Worker selbst an:
 //
 //   "d1_databases": [{ "binding": "DB", "database_name": "sober-october" }],
