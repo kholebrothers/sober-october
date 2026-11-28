@@ -2,7 +2,7 @@
 
 Sober October — freiwilliges Commitment: kein Kaffee, keine Kippe, kein Videokonsum. Bereitschaft genügt.
 
-Live: https://sober-october.khole.workers.dev
+Live: https://sober-october.kholebrothers.workers.dev
 
 ## Was die App ist
 
@@ -142,26 +142,18 @@ Sie läuft auf localhost und auf den Vorschau-Adressen, nie live.
 
 ## Ausliefern
 
-Cloudflare Workers, nur statische Dateien (`wrangler.jsonc`), Konto z3e.
+Cloudflare Workers, nur statische Dateien (`wrangler.jsonc`), der neue Account (5c49a1a1…),
+ausgeliefert über die Cloudflare-Git-Anbindung.
 
 | Was | Wohin | Wie |
 |---|---|---|
-| `main` | https://sober-october.khole.workers.dev | Push → GitHub Actions, oder `npm run deploy` |
-| jeder andere Branch | `https://<branch>-sober-october.khole.workers.dev` | Push → GitHub Actions, oder `npm run vorschau -- <alias>` |
+| `main` | https://sober-october.kholebrothers.workers.dev | Push → Cloudflare baut und schaltet live |
+| jeder andere Branch | Vorschau-Adresse aus dem Deploy-Protokoll | Push → Cloudflare lädt eine Version hoch, ohne sie live zu schalten |
 
-Der Workflow `.github/workflows/ausliefern.yml` testet bei jedem Push. Auf `main` schaltet er live.
-Auf jedem anderen Branch lädt er eine **Vorschau** hoch: eine Worker-Version, die nicht live
-geschaltet wird, mit dem Branchnamen als Alias. Zu einem offenen PR schreibt er die Adresse als
-Kommentar. Schlagen die Tests fehl, wird nichts hochgeladen.
-
-**Einmal einrichten:** Im Cloudflare-Dashboard (Konto z3e) unter *My Profile → API Tokens* einen
-Token anlegen mit *Account · Workers Scripts · Edit*, *Account · Account Settings · Read* und
-*User · User Details · Read* (dieselben Rechte wie bei Andreas Webseite), beschränkt auf das Konto
-z3e. Danach:
-
-    gh secret set CLOUDFLARE_API_TOKEN -R kholebrothers/sober-october
-
-Solange das Secret fehlt, scheitert der Schritt „Live“ bzw. „Vorschau“. Die Tests laufen trotzdem.
+Kein API-Token in GitHub: Cloudflare holt sich den Code selbst und liefert mit dem Account aus, in
+dem die App angelegt wurde. Einmal einrichten: im Cloudflare-Dashboard (neuer Account, 5c49a1a1…)
+unter *Workers & Pages → Create → Connect to Git* das Repo verbinden — Build command leer,
+Deploy command `npx wrangler deploy`, Preview command `npx wrangler versions upload`.
 
 **Gemeinsam braucht eine D1, die App nicht.** Vorerst ist keine gebunden: der Worker antwortet
 `keine-datenbank`, und die Karte „Gemeinsam“ bleibt unsichtbar. Einschalten: dem Token *D1 · Edit*
