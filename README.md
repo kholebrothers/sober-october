@@ -2,7 +2,7 @@
 
 Sober October — freiwilliges Commitment: kein Kaffee, keine Kippe, kein Videokonsum. Bereitschaft genügt.
 
-Live: https://sober-october.khole.workers.dev
+Live: https://sober-october.kholebrothers.workers.dev
 
 ## Was die App ist
 
@@ -142,22 +142,22 @@ Sie läuft auf localhost und auf den Vorschau-Adressen, nie live.
 
 ## Ausliefern
 
-Cloudflare Workers, nur statische Dateien (`wrangler.jsonc`), Konto z3e.
+Cloudflare Workers, nur statische Dateien (`wrangler.jsonc`), der neue Account (5c49a1a1…).
 
 | Was | Wohin | Wie |
 |---|---|---|
-| `main` | https://sober-october.khole.workers.dev | Push → GitHub Actions, oder `npm run deploy` |
-| jeder andere Branch | `https://<branch>-sober-october.khole.workers.dev` | Push → GitHub Actions, oder `npm run vorschau -- <alias>` |
+| `main` | https://sober-october.kholebrothers.workers.dev | Push → GitHub Actions, oder `npm run deploy` |
+| jeder andere Branch | `https://<branch>-sober-october.kholebrothers.workers.dev` | Push → GitHub Actions, oder `npm run vorschau -- <alias>` |
 
 Der Workflow `.github/workflows/ausliefern.yml` testet bei jedem Push. Auf `main` schaltet er live.
 Auf jedem anderen Branch lädt er eine **Vorschau** hoch: eine Worker-Version, die nicht live
 geschaltet wird, mit dem Branchnamen als Alias. Zu einem offenen PR schreibt er die Adresse als
 Kommentar. Schlagen die Tests fehl, wird nichts hochgeladen.
 
-**Einmal einrichten:** Im Cloudflare-Dashboard (Konto z3e) unter *My Profile → API Tokens* einen
+**Einmal einrichten:** Im Cloudflare-Dashboard (neuer Account, 5c49a1a1…) unter *My Profile → API Tokens* einen
 Token anlegen mit *Account · Workers Scripts · Edit*, *Account · Account Settings · Read* und
 *User · User Details · Read* (dieselben Rechte wie bei Andreas Webseite), beschränkt auf das Konto
-z3e. Danach:
+den neuen Account. Danach:
 
     gh secret set CLOUDFLARE_API_TOKEN -R kholebrothers/sober-october
 

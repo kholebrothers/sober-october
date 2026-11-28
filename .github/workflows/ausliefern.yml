@@ -1,13 +1,13 @@
 # Testen und ausliefern, bei jedem Push:
-#   main           → live:     https://sober-october.khole.workers.dev
-#   jeder Branch   → Vorschau: https://<branch>-sober-october.khole.workers.dev
+#   main           → live:     https://sober-october.kholebrothers.workers.dev
+#   jeder Branch   → Vorschau: https://<branch>-sober-october.kholebrothers.workers.dev
 #
 # Eine Vorschau ist eine hochgeladene Worker-Version, die nicht live geschaltet wird
 # (wrangler versions upload --preview-alias). Sie bekommt die Dev-Uhr (public/kern/uhr.js),
 # live nicht. Gibt es zum Branch einen offenen PR, steht die Adresse dort als Kommentar.
 # Scheitern die Tests, wird nichts hochgeladen.
 #
-# Braucht das Repo-Secret CLOUDFLARE_API_TOKEN (Konto z3e, Rechte: Workers Scripts:Edit, für die Gruppe später D1:Edit,
+# Braucht das Repo-Secret CLOUDFLARE_API_TOKEN (neuer Account 5c49a1a1…, Rechte: Workers Scripts:Edit, für die Gruppe später D1:Edit,
 # Account Settings:Read, User Details:Read). Einrichten: README, Abschnitt „Ausliefern".
 name: Ausliefern
 on:
@@ -49,7 +49,7 @@ jobs:
           alias=$(printf '%s' "$BRANCH" | tr 'A-Z' 'a-z' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//' | cut -c1-40 | sed -E 's/-+$//')
           case "$alias" in [a-z]*) ;; *) alias="b-$alias" ;; esac
           npx wrangler versions upload --preview-alias "$alias" --message "${GITHUB_SHA::7} $BRANCH"
-          url="https://$alias-sober-october.khole.workers.dev"
+          url="https://$alias-sober-october.kholebrothers.workers.dev"
           echo "Vorschau: $url" >> "$GITHUB_STEP_SUMMARY"
           pr=$(gh pr list --head "$BRANCH" --state open --json number -q '.[0].number')
           if [ -n "$pr" ]; then
